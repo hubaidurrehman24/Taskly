@@ -1,7 +1,8 @@
 require("dotenv").config();
 const express = require("express");
 const cors=require("cors");
-const path=require("path")
+const path=require("path");
+const connectBD = require("./config/db");
 const app = express();
  
 //middleware to handle cors
@@ -12,9 +13,13 @@ const app = express();
         allowedHeaders:["Content-Type","Authorization" ],
     })
  );
+//Database connection
+connectBD();
 
  //Middleware
  app.use(express.json());
+
+ 
  //Routes
 // app.use("/api/auth",authRoutes);
 // app.use("/api/users",userRoutes);
