@@ -5,7 +5,7 @@ const path=require("path");
 const connectBD = require("./config/db");
 const app = express();
 const authRoutes=require("./routes/authRoutes")
- 
+const userRoutes= require("./routes/userRoutes")
 //middleware to handle cors
  app.use(
     cors({
@@ -23,7 +23,7 @@ connectBD();
  
  //Routes
  app.use("/api/auth",authRoutes);
-// app.use("/api/users",userRoutes);
+ app.use("/api/users",userRoutes);
 // app.use("/api/tasks",taskRoutes);
 // app.use("/api/reports",reportRoutes);
 //server start
