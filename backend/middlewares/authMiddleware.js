@@ -7,8 +7,8 @@ const protect = async (req, res, next) => {
   try {
     let token = req.headers.authorization;
     if (token && token.startsWith("Bearer")) {
-      token = token.split("")[1]; //token extraction
-      const decoded = jxt.verify(token, process.env.JWT_SECRET);
+        token = token.split(" ")[1]; // token extraction
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
       req.user = await User.findById(decoded.id).select("-password");
       next();
     } else {
